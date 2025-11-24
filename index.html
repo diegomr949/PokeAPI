@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Pokedex</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="pokedex">
+        <header class="pokedex-header">
+            <div class="pokedex-light-frame">
+                <div class="pokedex-light-blue"></div>
+            </div>
+            <div class="pokedex-light-red"></div>
+            <div class="pokedex-light-yellow"></div>
+            <div class="pokedex-light-green"></div>
+        </header>
+
+        <section class="pokedex-screen-container">
+            <div id="pokedex-screen" class="pokedex-screen">
+                
+                <article class="pokemon-card">
+                    <div class="card-image">
+                        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-id">#001</span>
+                        <h2 class="card-name">Bulbasaur</h2>
+                        <div class="card-types">
+                            <span class="type grass">Grass</span>
+                            <span class="type poison">Poison</span>
+                        </div>
+                    </div>
+                </article>
+                </div>
+        </section>
+
+        <footer class="pokedex-controls">
+            <div class="controls-search-container">
+                <input type="text" id="pokemon-search" placeholder="Buscar Pokémon...">
+            </div>
+            <div class="controls-dpad">
+                <div class="dpad-center"></div>
+            </div>
+        </footer>
+
+    </main>
+<div id="modal-overlay" class="modal-overlay">
+        <div id="modal-container" class="modal-container">
+            <button id="modal-close" class="modal-close">&times;</button>
+            
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-name" class="modal-name">Pokemon</h2>
+                    <span id="modal-id" class="modal-id">#000</span>
+                </div>
+                
+                <div class="modal-body">
+                    <img id="modal-image" class="modal-image" src="" alt="Imagen de Pokémon">
+                    
+                    <div class="modal-info">
+                        <div id="modal-types" class="modal-types">
+                            </div>
+                        <div class="modal-measurements">
+                            <p>
+                                <span class="label">Height:</span>
+                                <span id="modal-height">0.0m</span>
+                            </p>
+                            <p>
+                                <span class="label">Weight:</span>
+                                <span id="modal-weight">0.0kg</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <h3>Base Stats</h3>
+                    <ul id="modal-stats" class.list="modal-stats">
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script> 
+</body>
+</html>

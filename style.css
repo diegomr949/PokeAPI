@@ -1,0 +1,315 @@
+:root {
+    --pokedex-red: #D50000;
+    --pokedex-dark-red: #B20000;
+    --pokedex-screen-bg: #E0E0E0;
+    --screen-dark-border: #424242;
+    --screen-light-border: #BDBDBD;
+}
+
+body {
+    font-family: 'Roboto Mono', monospace;
+    background: linear-gradient(to bottom, #6DD5FA, #2980B9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.pokedex {
+    max-width: 450px;
+    width: 100%;
+    background-color: var(--pokedex-red);
+    border: 3px solid var(--pokedex-dark-red);
+    border-radius: 20px 20px 20px 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.4);
+    padding: 25px;
+    position: relative;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.pokedex-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid var(--pokedex-dark-red);
+}
+
+.pokedex-light-frame {
+    width: 60px;
+    height: 60px;
+    background-color: #fff;
+    border-radius: 50%;
+    border: 3px solid var(--screen-dark-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pokedex-light-blue {
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(#2196F3, #0D47A1);
+    border-radius: 50%;
+    border: 2px solid #E0E0E0;
+    box-shadow: 0 0 10px #2196F3;
+}
+
+.pokedex-light-red, .pokedex-light-yellow, .pokedex-light-green {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.5);
+}
+
+.pokedex-light-red { background-color: #F44336; }
+.pokedex-light-yellow { background-color: #FFEB3B; }
+.pokedex-light-green { background-color: #4CAF50; }
+
+.pokedex-screen-container {
+    background: var(--screen-light-border);
+    border-radius: 10px;
+    margin-top: 20px;
+    padding: 15px;
+    border: 3px solid var(--screen-dark-border);
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.pokedex-screen {
+    background-color: var(--pokedex-screen-bg);
+    height: 400px;
+    overflow-y: auto;
+    border: 2px solid var(--screen-dark-border);
+    border-radius: 5px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+}
+
+.pokemon-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+.card-image img {
+    width: 90px;
+    height: 90px;
+    image-rendering: pixelated;
+}
+
+.card-info {
+    margin-top: 5px;
+}
+
+.card-id {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.card-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 5px 0;
+    text-transform: capitalize;
+}
+
+.card-types {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.type {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 10px;
+    color: #fff;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.pokedex-controls {
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pokemon-search {
+    font-family: 'Roboto Mono', monospace;
+    width: 200px;
+    padding: 10px;
+    border: 2px solid var(--screen-dark-border);
+    border-radius: 5px;
+    background-color: var(--pokedex-screen-bg);
+}
+
+.grass { background-color: #78C850; }
+.fire { background-color: #F08030; }
+.water { background-color: #6890F0; }
+.bug { background-color: #A8B820; }
+.normal { background-color: #A8A878; }
+.poison { background-color: #A040A0; }
+.electric { background-color: #F8D030; }
+.ground { background-color: #E0C068; }
+.fairy { background-color: #EE99AC; }
+.fighting { background-color: #C03028; }
+.psychic { background-color: #F85888; }
+.rock { background-color: #B8A038; }
+.ghost { background-color: #705898; }
+.ice { background-color: #98D8D8; }
+.dragon { background-color: #7038F8; }
+.dark { background-color: #705848; }
+.steel { background-color: #B8B8D0; }
+.flying { background-color: #A890F0; }
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-container {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(-50px);
+    opacity: 0;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.modal-overlay.show .modal-container {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: #888;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.modal-name {
+    font-size: 2rem;
+    text-transform: capitalize;
+    color: #333;
+}
+
+.modal-id {
+    font-size: 1.5rem;
+    color: #aaa;
+}
+
+.modal-body {
+    display: flex;
+    padding: 20px 0;
+    gap: 20px;
+}
+
+.modal-image {
+    width: 150px;
+    height: 150px;
+    background-color: #f2f2f2;
+    border-radius: 10px;
+    image-rendering: pixelated;
+}
+
+.modal-info {
+    flex: 1;
+}
+
+.modal-types {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-types .type {
+    font-size: 1rem;
+    padding: 5px 15px;
+}
+
+.modal-measurements {
+    font-size: 1rem;
+}
+
+.modal-measurements .label {
+    font-weight: 700;
+    color: #555;
+}
+
+.modal-footer h3 {
+    margin-bottom: 10px;
+    border-top: 2px solid #eee;
+    padding-top: 15px;
+}
+
+.modal-stats {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-stats li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.modal-stats .stat-label {
+    color: #777;
+    font-weight: 700;
+}
+
+.modal-stats .stat-value {
+    color: #333;
+    font-weight: 700;
+}
